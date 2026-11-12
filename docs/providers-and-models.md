@@ -990,6 +990,48 @@ Keep the listener on `127.0.0.1`, require a strong random client key, and never
 publish the endpoint to a LAN or the internet. Official provider API keys remain
 the stable default.
 
+#### Direct OpenAI-compatible gateways with `api-key` authentication
+
+Most OpenAI-compatible endpoints use `Authorization: Bearer <key>`, but WebBrain's
+OpenAI-compatible transport also supports providers that require the key under a
+named header such as `api-key`.
+
+That means a direct corporate LiteLLM or Azure-style gateway can work without a
+local auth shim when the provider configuration carries the matching header mode.
+The built-in **Azure AI Foundry** card already does this with `api-key`.
+
+For a direct Petrobras LiteLLM-style setup, use an OpenAI-compatible provider
+config with:
+
+- the exact HTTPS gateway base URL
+- the deployed or exposed model name
+- your API key
+- `apiKeyHeader: 'api-key'`
+
+Example shape:
+
+```json
+{
+  "type": "openai",
+  "label": "Petrobras LiteLLM",
+  "providerName": "petrobras-litellm",
+  "baseUrl": "https://apit.petrobras.com.br/ia/texto/v1/litellm/litellm",
+  "model": "gpt-4o",
+  "apiKey": "<your key>",
+  "apiKeyHeader": "api-key",
+  "category": "cloud",
+  "supportsAskStreaming": true
+}
+```
+
+In WSL or other Linux setups, keep the corporate CA certificate and VPN routing in
+the environment that launches Chrome and the extension host path you are testing.
+When the gateway presents a private CA, the Node-based tooling you use for local
+diagnostics may also need `NODE_EXTRA_CA_CERTS`.
+
+Use the local shim only when an upstream client is hard-coded to Bearer auth and
+cannot send `api-key` directly.
+
 **Context window.** After **Load Models**, picking a model from the loaded list,
 or **Test Connection**, WebBrain sets the card's **Context window** from the first
 source that knows it:

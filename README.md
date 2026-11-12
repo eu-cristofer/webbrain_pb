@@ -55,6 +55,12 @@ right), click **Load unpacked**, and select the `webbrain/src/chrome` folder.
 For an isolated copy that won't pick up stray working-tree files, run
 `npm run build:chrome` first and load `webbrain/build/chrome` instead.
 
+**WSL + Windows Chrome** — build inside WSL, then load the unpacked extension in
+Chrome from the generated `build/chrome` directory through `\\wsl$\...` or your
+ distro's mounted path. If your model endpoint depends on a corporate VPN or CA,
+ start Chrome and any local diagnostic tooling from an environment that has the
+ required network route and trust chain.
+
 **Firefox** — open `about:debugging#/runtime/this-firefox`, click **Load
 Temporary Add-on**, and select `src/firefox/manifest.json` (or
 `build/firefox/manifest.json` after `npm run build:firefox`). Temporary add-ons

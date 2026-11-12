@@ -20,8 +20,8 @@ Each run MUST:
 8. When all sprints are checked, mark the project `Status: ready to archive` and
    archive it later with `/sprint-loop archive <project>`.
 
-- [ ] [Sprint 1 — Add direct LiteLLM gateway compatibility in the OpenAI-compatible provider path](./sprint-1.md)
-- [ ] [Sprint 2 — Document WSL build, Chrome loading, and Petrobras direct-endpoint setup](./sprint-2.md)
-- [ ] [Sprint 3 — Add regression coverage for direct custom-header/auth compatibility and WSL install flow](./sprint-3.md)
+- [x] [Sprint 1 — Add direct LiteLLM gateway compatibility in the OpenAI-compatible provider path](./sprint-1.md) — done 2026-11-12
+- [x] [Sprint 2 — Document WSL build, Chrome loading, and Petrobras direct-endpoint setup](./sprint-2.md) — done 2026-11-12
+- [x] [Sprint 3 — Add regression coverage for direct custom-header/auth compatibility and WSL install flow](./sprint-3.md) — done 2026-11-12
 
-Status: active
+Status: ready to archive

@@ -37,6 +37,8 @@ needs no setup at all.
 
 ## Install
 
+Tracked implementation work for new install/integration efforts lives under `docs/changes/`, including [`docs/changes/001_wsl_install/`](docs/changes/001_wsl_install/README.md) for the WSL source-install and direct Petrobras LiteLLM setup work.
+
 Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb),
 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/webbrain/), or
 [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo).

@@ -16,6 +16,7 @@
     "notifications",
     "webNavigation",
     "webRequest",
+    "declarativeNetRequestWithHostAccess",
     "debugger",
     "downloads",
     "alarms",

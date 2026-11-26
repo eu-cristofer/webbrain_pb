@@ -18,6 +18,8 @@ This changelog was generated from the repository Git history and release tags. V
 - Config export and import now include the image budget (image detail, screenshots per turn, maximum image dimension).
 
 ### Fixed
+- Petrobras LiteLLM: chat requests from the extension no longer fail with "returned invalid JSON in chat response". The gateway returned an empty body when it saw the extension's Origin header; Chrome now removes that header for WebBrain's own requests to `apit.petrobras.com.br`. The "invalid JSON" error now also shows the parse error and a preview of the response.
+- The Petrobras LiteLLM card now defaults to `claude-sonnet-5-5` with a 200k context window and suggests models verified for screenshots plus tool calls.
 - A profile that never moved the plan-review slider now uses the 75% threshold Settings shows. The background had been falling back to 90%, so plans scored between 75% and 90% stopped for review when they should have run.
 
 ### Removed

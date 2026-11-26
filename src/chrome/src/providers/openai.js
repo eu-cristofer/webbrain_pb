@@ -1195,9 +1195,18 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
     }
 
     let data;
-    try { data = await res.json(); } catch (error) {
+    let rawText = '';
+    try {
+      if (typeof res.text === 'function') {
+        rawText = await res.text();
+        data = JSON.parse(rawText);
+      } else {
+        data = await res.json();
+      }
+    } catch (error) {
       this._rethrowAbortedChat(error, options);
-      throw new Error(`${this.name} returned invalid JSON in chat response.`);
+      const preview = rawText ? ` Body (${rawText.length} chars): ${rawText.slice(0, 200)}` : ' Body was empty.';
+      throw new Error(`${this.name} returned invalid JSON in chat response (${error?.message || error}).${preview}`);
     }
     const message = this._chatCompletionMessage(data);
     const replayItems = openRouterReplayItems(

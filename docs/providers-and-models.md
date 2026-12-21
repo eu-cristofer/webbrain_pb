@@ -1024,6 +1024,148 @@ Example shape:
 }
 ```
 
+Recommended Petrobras LiteLLM shortlist for this repository's current WSL/Chrome
+workflow:
+
+- `gpt-6.1-sol`
+- `gpt-6.1-terra`
+- `claude-sonnet-5-5`
+- `claude-haiku-5-5`
+- `gpt-5.4`
+- `gpt-4.1`
+- `gpt-4o-mini`
+- `nova-micro-v1`
+- `gpt-5.6-luna`
+- `deepseek-v4.1-flash`
+- `kimi-k3.1-pro`
+
+The built-in **Petrobras LiteLLM** provider card in Chrome and Firefox is curated to
+suggest that shortlist. The default remains `claude-sonnet-5-5`, which has already
+been verified here as a browser-agent-safe default for screenshots and tool calls.
+
+### Automating Petrobras LiteLLM presets in WebBrain
+
+If you want several ready-to-use Petrobras presets in the Providers page, do **not**
+clone the saved `chrome.storage.local.providers` objects by hand. WebBrain's UI treats
+duplicates as first-class provider instances only when they are created through the
+extension's own duplicate-provider flow.
+
+Recommended preset set for the current WSL/Chrome workflow:
+
+- `claude-sonnet-5-5`
+- `gpt-6.1-sol`
+- `gpt-6.1-terra`
+- `gpt-4o-mini`
+- `nova-micro-v1`
+
+Recommended context windows for those presets:
+
+- `claude-sonnet-5-5` → `1000000`
+- `gpt-6.1-sol` → `922000`
+- `gpt-6.1-terra` → `922000`
+- `gpt-4o-mini` → `128000`
+- `nova-micro-v1` → `128000`
+
+The base provider keeps the working Petrobras settings:
+
+- Base URL: `https://apit.petrobras.com.br/ia/texto/v1/litellm/litellm`
+- API-key header mode: `api-key`
+- Provider title / source definition: `petrobras-litellm`
+
+Duplicate providers intentionally start without inherited credentials. After creating
+the duplicates, copy the working Petrobras API key and endpoint settings into each one.
+
+One working runtime path is:
+
+1. Save a working **Petrobras LiteLLM** card first, usually on `claude-sonnet-5-5`.
+2. Open the Providers page DevTools console.
+3. Call WebBrain's own background duplicate-provider action so the duplicates appear as
+   real cards.
+4. Patch the resulting duplicate cards through WebBrain's `update_provider` action,
+   copying the saved API key / base URL from the working base provider and setting the
+   per-model context window.
+
+Example console automation:
+
+```js
+(async () => {
+  const PRESETS = [
+    { model: 'claude-sonnet-5-5', limit: 1000000 },
+    { model: 'gpt-6.1-sol', limit: 922000 },
+    { model: 'gpt-6.1-terra', limit: 922000 },
+    { model: 'gpt-4o-mini', limit: 128000 },
+    { model: 'nova-micro-v1', limit: 128000 },
+  ];
+
+  const baseId = 'petrobras-litellm';
+
+  const send = (action, data = {}) =>
+    new Promise((resolve, reject) => {
+      chrome.runtime.sendMessage(
+        { target: 'background', action, ...data },
+        (response) => {
+          if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
+          else if (response?.error) reject(new Error(response.error));
+          else resolve(response);
+        }
+      );
+    });
+
+  const current = await send('get_providers');
+  const base = current.providers[baseId];
+  if (!base?.apiKey || !base?.baseUrl) {
+    throw new Error('Save the base Petrobras card with a working API key first.');
+  }
+
+  for (let i = 1; i < PRESETS.length; i++) {
+    await send('duplicate_provider', { providerId: baseId });
+  }
+
+  const refreshed = await send('get_providers');
+  const ids = Object.keys(refreshed.providers)
+    .filter(id => id === baseId || String(id).startsWith(`${baseId}__duplicate`))
+    .sort();
+
+  const ordered = [ids.find(id => id === baseId), ...ids.filter(id => id !== baseId)].filter(Boolean);
+
+  for (let i = 0; i < Math.min(PRESETS.length, ordered.length); i++) {
+    const id = ordered[i];
+    const cfg = refreshed.providers[id];
+    const preset = PRESETS[i];
+    await send('update_provider', {
+      providerId: id,
+      config: {
+        ...cfg,
+        label: preset.model,
+        model: preset.model,
+        apiKey: base.apiKey,
+        apiKeyHeader: base.apiKeyHeader || 'api-key',
+        apiKeyUrl: base.apiKeyUrl,
+        baseUrl: base.baseUrl,
+        category: base.category,
+        type: base.type,
+        compat: base.compat,
+        supportsVision: true,
+        supportsTools: true,
+        supportsAskStreaming: true,
+        supportsStreamUsageOptions: false,
+        contextWindow: preset.limit,
+        enabled: true,
+        configured: true,
+      },
+    });
+  }
+
+  await send('set_active_provider', { providerId: baseId });
+  console.log('Configured Petrobras presets:', PRESETS.map(p => p.model));
+})();
+```
+
+This runtime path is preferred over editing Chrome's on-disk extension LevelDB directly.
+The saved provider state lives under Chrome's profile in `Local Extension Settings`, but
+manual binary edits are higher risk and can leave the provider UI out of sync with the
+background manager's duplicate-provider invariants.
+
 In WSL or other Linux setups, keep the corporate CA certificate and VPN routing in
 the environment that launches Chrome and the extension host path you are testing.
 When the gateway presents a private CA, the Node-based tooling you use for local

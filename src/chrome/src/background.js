@@ -28,6 +28,7 @@ function releaseD1OnDecisionChange(changes, area) {
 chrome.storage.onChanged.addListener(releaseD1OnDecisionChange);
 import { probeDecisionVision } from './agent/decision-vision-probe.js';
 import { installSafeSocialBackground } from './safesocial/background.js';
+import { installGatewayOriginRules } from './gateway-origin-rules.js';
 import { createFeedbackHandoff } from './feedback-handoff.js';
 const feedbackHandoff = createFeedbackHandoff(chrome);
 import { createSidePanelPresence } from './sidepanel-presence.js';
@@ -175,6 +176,8 @@ import {
 
 // SafeSocial never creates an inference worker until an opted-in request arrives.
 let safeSocialHostOpening;
+installGatewayOriginRules();
+
 installSafeSocialBackground(chrome, async (command, payload = {}) => {
   if (command === 'stop') {
     if (safeSocialHostOpening) await safeSocialHostOpening;

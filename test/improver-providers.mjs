@@ -242,6 +242,33 @@ for (const browser of ['chrome', 'firefox']) {
     });
   });
 
+  test(`${browser}: OpenAI-compatible provider keeps Bearer by default and supports api-key auth for direct gateways`, () => {
+    const generic = new OpenAICompatibleProvider({
+      providerName: 'custom-openai',
+      baseUrl: 'https://gateway.example.test/v1/',
+      model: 'gpt-4o-mini',
+      apiKey: 'default-bearer-key',
+    });
+    assert.equal(generic.baseUrl, 'https://gateway.example.test/v1');
+    assert.deepEqual(generic._headers(), {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer default-bearer-key',
+    });
+
+    const directLiteLLM = new OpenAICompatibleProvider({
+      providerName: 'custom-openai',
+      baseUrl: 'https://apit.petrobras.com.br/ia/texto/v1/litellm/litellm/',
+      model: 'gpt-4o',
+      apiKey: 'petrobras-key',
+      apiKeyHeader: 'api-key',
+    });
+    assert.equal(directLiteLLM.baseUrl, 'https://apit.petrobras.com.br/ia/texto/v1/litellm/litellm');
+    assert.deepEqual(directLiteLLM._headers(), {
+      'Content-Type': 'application/json',
+      'api-key': 'petrobras-key',
+    });
+  });
+
   test(`${browser}: OpenAI-compatible HTTP 529 carries Retry-After like a 429`, async () => {
     await withFetch(() => new Response('{"error":{"type":"overloaded_error","message":"Overloaded"}}', { status: 529, headers: { 'Retry-After': '9' } }), async () => {
       const error = await failure(router().chat([{ role: 'user', content: 'hello' }]));

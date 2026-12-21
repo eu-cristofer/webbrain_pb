@@ -16,6 +16,7 @@
     "notifications",
     "webNavigation",
     "webRequest",
+    "declarativeNetRequestWithHostAccess",
     "debugger",
     "downloads",
     "alarms",
@@ -27,9 +28,6 @@
     "clipboardRead",
     "search"
   ],
-  "chrome_url_overrides": {
-    "newtab": "newtab/index.html"
-  },
   "host_permissions": [
     "<all_urls>",
     "http://localhost/*",

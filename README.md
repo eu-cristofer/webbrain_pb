@@ -37,6 +37,8 @@ needs no setup at all.
 
 ## Install
 
+Tracked implementation work for new install/integration efforts lives under `docs/changes/`, including [`docs/changes/001_wsl_install/`](docs/changes/001_wsl_install/README.md) for the WSL source-install and direct Petrobras LiteLLM setup work.
+
 Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb),
 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/webbrain/), or
 [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo).
@@ -52,6 +54,12 @@ git clone --filter=blob:none https://github.com/webbrain-one/webbrain.git
 right), click **Load unpacked**, and select the `webbrain/src/chrome` folder.
 For an isolated copy that won't pick up stray working-tree files, run
 `npm run build:chrome` first and load `webbrain/build/chrome` instead.
+
+**WSL + Windows Chrome** — build inside WSL, then load the unpacked extension in
+Chrome from the generated `build/chrome` directory through `\\wsl$\...` or your
+ distro's mounted path. If your model endpoint depends on a corporate VPN or CA,
+ start Chrome and any local diagnostic tooling from an environment that has the
+ required network route and trust chain.
 
 **Firefox** — open `about:debugging#/runtime/this-firefox`, click **Load
 Temporary Add-on**, and select `src/firefox/manifest.json` (or

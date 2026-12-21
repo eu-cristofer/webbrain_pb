@@ -72,6 +72,9 @@ vanilla JS/CSS unless there is a very strong reason to add a framework.
 - `docs/site-adapters.md`: adapter shape, prompt style, and testing guidance.
 - `docs/providers-and-models.md`: provider configuration and model capability
   assumptions.
+- For Petrobras LiteLLM preset duplication in Chrome, prefer the documented runtime
+  duplicate/update flow in `docs/providers-and-models.md` over manual edits to
+  `chrome.storage.local` or Chrome's on-disk `Local Extension Settings` LevelDB.
 - `docs/webgpu-models.md`: required checklist before adding or changing an
   in-browser WebGPU model or its ONNX graphs.
 - `docs/localization.md`: UI locale workflow and mirroring expectations.

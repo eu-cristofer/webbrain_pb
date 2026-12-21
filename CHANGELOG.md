@@ -7,16 +7,21 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Added
+- Added `DEV_JOURNEY.md` to track notable developer-facing changes made directly in the repo outside the generated release history.
+- Added a tracked sprint project under `docs/changes/001_wsl_install/` for WSL source install, direct Petrobras LiteLLM integration, and Chrome validation work.
 - Murshid 0.1.3 checks for application updates at startup and daily, with an Updates page, menu entry and toolbar notification. Signed macOS builds can download a verified update and restart to install it; Windows and Linux open their platform's published installer. Automatic checks can be disabled in Settings. All ten interface languages are supported. Older Murshid versions require one manual installation to gain update support.
 - Murshid 0.1.4 for macOS, Windows and Linux adds a shield next to the address bar: it shows whether ads and trackers are blocked on the site in the tab, and one click allows them there (for sites that refuse to work with a blocker) or blocks them again. The universal macOS build bundles WebBrain 47.1.1 and WebBrain Companion 0.1.2 for Apple Silicon and Intel.
 - Settings → General has three combined switches: **Agent supervision** (Thorough, Balanced, Fast), **Image quality** (Economy, Balanced, Sharp) and **Completion alerts** (All, Quiet, Off). Each one sets a group of existing settings together and shows **Custom** when those settings were fine-tuned in Advanced. Nothing new is stored and an upgrade changes no setting. No switch turns action guards off or changes permission prompts.
 
 ### Changed
+- Chrome no longer declares a `chrome_url_overrides.newtab` override in the extension manifest, so WebBrain keeps its side-panel entry point without claiming Chrome's New Tab page.
 - Settings → Advanced is sorted under headings. The planning controls, Auto-screenshot and the image budget moved there from General and Budgets, next to the other settings the combined switches stand for.
 - A setting that only matters while another is on is greyed out with it: the scheduled-task confirmation, and the user-memory learning and prompt-size options.
 - Config export and import now include the image budget (image detail, screenshots per turn, maximum image dimension).
 
 ### Fixed
+- Petrobras LiteLLM: chat requests from the extension no longer fail with "returned invalid JSON in chat response". The gateway returned an empty body when it saw the extension's Origin header; Chrome now removes that header for WebBrain's own requests to `apit.petrobras.com.br`. The "invalid JSON" error now also shows the parse error and a preview of the response.
+- The Petrobras LiteLLM card now defaults to `claude-sonnet-5-5` with a 200k context window and suggests models verified for screenshots plus tool calls.
 - A profile that never moved the plan-review slider now uses the 75% threshold Settings shows. The background had been falling back to 90%, so plans scored between 75% and 90% stopped for review when they should have run.
 
 ### Removed
